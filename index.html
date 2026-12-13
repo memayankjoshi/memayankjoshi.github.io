@@ -4,62 +4,103 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mayank Joshi</title>
-<meta name="description" content="Mayank Joshi. Senior at IIT Delhi, incoming analyst at BlackRock. Projects in markets and machine learning.">
+<meta name="description" content="Mayank Joshi. Senior at IIT Delhi, incoming analyst at BlackRock. Machine learning, markets and tools for AI agents.">
+<meta name="theme-color" content="#F3F1EA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="field.js" defer></script>
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#work">Skip to work</a>
 
-<header class="top">
-<a href="#about" class="logo">mj<span>.</span></a>
-<nav aria-label="Sections">
-<a href="#work">Work</a>
-<a href="#contact">Contact</a>
-</nav>
+<header class="hero">
+  <canvas class="field" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <nav class="top" aria-label="Primary">
+      <span class="mark">Mayank Joshi</span>
+      <span class="top-links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></span>
+    </nav>
+    <div class="hero-copy">
+      <p class="kicker"><span>Senior @ IIT Delhi</span><span class="sep" aria-hidden="true">&ensp;·&ensp;</span><span>Incoming Analyst @ BlackRock</span></p>
+      <h1>I like problems where the maths has to <em>survive real data.</em></h1>
+      <p class="intro">I'm Mayank, a fourth-year engineering student at IIT Delhi. I work on machine learning, markets, and small tools that make AI agents cheaper and saner to run.</p>
+    </div>
+  </div>
 </header>
 
 <main>
-<section id="about" class="hero">
-<p class="eyebrow">Senior @ IIT Delhi · Incoming Analyst @ BlackRock</p>
-<h1>Mayank Joshi</h1>
-<p class="lede">Fourth-year engineering student at IIT Delhi. I like taking the fundamentals seriously and then pointing them at real problems, mostly in markets and machine learning.</p>
-<p class="sub">Off the desk it's music and sports, which is honestly where most of my teamwork and discipline comes from. Always up for swapping ideas, so say hi.</p>
-<div class="buttons">
-<a class="btn btn-dark" href="mailto:heymemayank@gmail.com">Get in touch</a>
-<a class="btn" href="https://github.com/memayankjoshi">GitHub</a>
-<a class="btn" href="https://linkedin.com/in/memayankjoshi">LinkedIn</a>
-</div>
-</section>
+  <section id="work" class="wrap section" aria-labelledby="work-h">
+    <h2 id="work-h" class="label"><span>01</span> Selected work</h2>
 
-<section id="work" aria-labelledby="work-h">
-<h2 id="work-h" class="label">Selected work</h2>
-<ul class="projects">
-<li><h3><a href="https://github.com/memayankjoshi/IACP">IACP <span aria-hidden="true">↗</span></a></h3><p>A Go proxy between multi-agent frameworks and the LLM API that trims reasoning blocks and verbose JSON from chat history to cut tokens.</p><span class="tags">Go · LLMs</span></li>
-<li><h3><a href="https://github.com/memayankjoshi/autonomous-rocket-landing">Rocket landing <span aria-hidden="true">↗</span></a></h3><p>A PPO agent learning to land a rocket, and how reward shaping changes the landings.</p><span class="tags">Python · RL</span></li>
-<li><h3>Birdsong generation</h3><p>B.Tech project. A VAE for nightingale syllables and a Markov model for the order they are sung in.</p><span class="tags">PyTorch · audio</span></li>
-<li><h3><a href="https://github.com/memayankjoshi/opencode-orchestrator">OpenCode Orchestrator <span aria-hidden="true">↗</span></a></h3><p>A multi-agent setup for OpenCode: cheap models for easy tasks, strong ones for hard tasks.</p><span class="tags">AI agents</span></li>
-<li><h3><a href="https://github.com/memayankjoshi/ml-from-scratch">ML from scratch <span aria-hidden="true">↗</span></a></h3><p>Classic ML algorithms, a tiny autograd engine and a BPE tokenizer, written out by hand.</p><span class="tags">Python · NumPy</span></li>
-<li><h3><a href="https://github.com/memayankjoshi/finance-notebooks">Finance notebooks <span aria-hidden="true">↗</span></a></h3><p>The overnight-return effect, plus pricing coffee futures and options.</p><span class="tags">Python · finance</span></li>
-</ul>
-<p class="note">Also contributing to <a href="https://github.com/pymc-devs/pymc">PyMC</a>. Birdsong dataset on <a href="https://www.kaggle.com/datasets/justmayank/cnbd-100">Kaggle</a>.</p>
-</section>
+    <ol class="work">
+      <li class="item">
+        <div class="item-head">
+          <h3><a href="https://github.com/memayankjoshi/IACP">IACP<span class="arrow" aria-hidden="true">→</span></a></h3>
+          <p class="meta">Go · LLM infrastructure</p>
+        </div>
+        <p class="desc">Multi-agent frameworks resend the whole conversation on every turn, reasoning blocks and verbose JSON included. IACP is a drop-in proxy that sits in front of an OpenAI-compatible API and strips that history down before it goes upstream. Your agent code only changes its base URL.</p>
+        <p class="detail">Standard-library Go, streaming passthrough, retries on rate limits, optional bearer auth. Designed and built solo.</p>
+      </li>
+
+      <li class="item">
+        <div class="item-head">
+          <h3>Generating birdsong</h3>
+          <p class="meta">PyTorch · audio · B.Tech project</p>
+        </div>
+        <p class="desc">Generative modelling of Common Nightingale song. A residual VAE learns individual syllables from STFT spectrograms; a Gaussian mixture and Markov model decide the order they are sung in, and log-normal models set the silences between them.</p>
+        <p class="detail">Two-person project. 41,100 syllables segmented from 91 Xeno-Canto recordings; waveforms rebuilt with Griffin-Lim. Code is private for now; the curated dataset is <a href="https://www.kaggle.com/datasets/justmayank/cnbd-100">on Kaggle</a>.</p>
+      </li>
+
+      <li class="item">
+        <div class="item-head">
+          <h3><a href="https://github.com/memayankjoshi/autonomous-rocket-landing">Landing a rocket with RL<span class="arrow" aria-hidden="true">→</span></a></h3>
+          <p class="meta">Python · reinforcement learning</p>
+        </div>
+        <p class="desc">A PPO agent learns vertical landing in LunarLander. The real question is reward shaping: what extra terms for tilt, descent speed, spin and fuel actually change the landings, and what only changes the score.</p>
+        <p class="detail">Stable-Baselines3 and Gymnasium. Every variant is evaluated on the unshaped environment, so success, crash and touchdown-speed numbers are comparable.</p>
+      </li>
+
+      <li class="item">
+        <div class="item-head">
+          <h3><a href="https://github.com/memayankjoshi/opencode-orchestrator">OpenCode Orchestrator<span class="arrow" aria-hidden="true">→</span></a></h3>
+          <p class="meta">AI agents · workflow</p>
+        </div>
+        <p class="desc">A bootstrap prompt that turns OpenCode into a small software team: cheap models take the easy tasks, stronger ones take the hard ones, and a task that fails twice is escalated. Plans and progress live in plain files, so a run can stop and resume.</p>
+      </li>
+    </ol>
+
+    <div class="also">
+      <p class="label small">Also</p>
+      <ul>
+        <li><a href="https://github.com/memayankjoshi/ml-from-scratch">ML from scratch</a>: classic algorithms, a tiny autograd engine and a BPE tokenizer, written by hand to see how they work.</li>
+        <li><a href="https://github.com/memayankjoshi/finance-notebooks">Finance notebooks</a>: the overnight-return effect, and pricing coffee futures and options.</li>
+        <li>Contributing to <a href="https://github.com/pymc-devs/pymc">PyMC</a>, the probabilistic programming library.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about" class="wrap section about" aria-labelledby="about-h">
+    <h2 id="about-h" class="label"><span>02</span> About</h2>
+    <div class="about-body">
+      <p class="lead">I study engineering at IIT Delhi and spend most of my time where mathematics meets messy data: probabilistic models, reinforcement learning, and markets.</p>
+      <p>I learn by rebuilding things. Before I trust a library I like to have written a small version of it myself, whether that's a decision tree, an autograd engine or a tokenizer. The same habit runs through my projects: start from the fundamentals, then find out where they break on real problems.</p>
+      <p class="beyond"><span class="label small">Off the desk</span> Guitar, flute and whatever sport is on. Music taught me more about practice than any course has.</p>
+    </div>
+  </section>
 </main>
 
-<footer id="contact">
-<div>
-<p class="talk">Let's talk.</p>
-<a href="mailto:heymemayank@gmail.com" class="mail">heymemayank@gmail.com</a>
-</div>
-<div class="foot-links">
-<a href="https://github.com/memayankjoshi">GitHub</a>
-<a href="https://linkedin.com/in/memayankjoshi">LinkedIn</a>
-<span>© 2026</span>
-</div>
+<footer id="contact" class="wrap contact" aria-labelledby="contact-h">
+  <h2 id="contact-h" class="label"><span>03</span> Contact</h2>
+  <p class="say">Always happy to swap ideas.</p>
+  <a class="email" href="mailto:heymemayank@gmail.com">heymemayank@gmail.com</a>
+  <ul class="profiles">
+    <li><a href="https://github.com/memayankjoshi">GitHub</a></li>
+    <li><a href="https://linkedin.com/in/memayankjoshi">LinkedIn</a></li>
+    <li><a href="https://www.kaggle.com/justmayank">Kaggle</a></li>
+  </ul>
+  <p class="fine">© 2026 Mayank Joshi</p>
 </footer>
-
-</div>
 </body>
 </html>
