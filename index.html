@@ -4,65 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mayank Joshi</title>
-<meta name="description" content="Mayank Joshi, Mechanical Engineering undergrad at IIT Delhi. Machine learning, quantitative finance and tooling for AI agents.">
-<meta name="color-scheme" content="light dark">
+<meta name="description" content="Mayank Joshi. Senior at IIT Delhi, incoming analyst at BlackRock. Projects in markets and machine learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-<header>
-<h1>Mayank Joshi</h1>
-<p class="lede">Mechanical Engineering undergrad at IIT Delhi. I work on machine learning, quantitative finance and tooling for AI agents.</p>
-<ul class="links">
-<li><a href="https://github.com/memayankjoshi">GitHub</a></li>
-<li><a href="https://linkedin.com/in/memayankjoshi">LinkedIn</a></li>
-<li><a href="mailto:heymemayank@gmail.com">Email</a></li>
-</ul>
+<div class="wrap">
+
+<header class="top">
+<a href="#about" class="logo">mj<span>.</span></a>
+<nav aria-label="Sections">
+<a href="#work">Work</a>
+<a href="#contact">Contact</a>
+</nav>
 </header>
 
-<section aria-labelledby="projects">
-<h2 id="projects">Projects</h2>
-<ul class="projects">
-<li>
-<h3><a href="https://github.com/memayankjoshi/IACP">IACP</a></h3>
-<p>A small Go proxy that sits between multi-agent frameworks and the LLM API and trims reasoning blocks and verbose JSON from the chat history to cut token usage.</p>
-<p class="tags">Go, LLMs</p>
-</li>
-<li>
-<h3><a href="https://github.com/memayankjoshi/autonomous-rocket-landing">Autonomous Rocket Landing</a></h3>
-<p>Training a PPO agent to land a rocket in LunarLander and testing how reward shaping changes the landings.</p>
-<p class="tags">Python, RL</p>
-</li>
-<li>
-<h3>Birdsong generation <span class="note">(B.Tech project, private)</span></h3>
-<p>Generating nightingale song: a VAE for individual syllables and a Markov model for the order they're sung in.</p>
-<p class="tags">PyTorch, audio &middot; <a href="https://www.kaggle.com/datasets/justmayank/cnbd-100">dataset</a></p>
-</li>
-<li>
-<h3><a href="https://github.com/memayankjoshi/opencode-orchestrator">OpenCode Orchestrator</a></h3>
-<p>A setup prompt that turns OpenCode into a multi-agent workflow: cheap models for easy tasks, stronger ones for hard tasks.</p>
-<p class="tags">AI agents</p>
-</li>
-<li>
-<h3><a href="https://github.com/memayankjoshi/ml-from-scratch">ML from scratch</a></h3>
-<p>Classic ML algorithms, a tiny autograd engine and a BPE tokenizer written from scratch to understand how they work.</p>
-<p class="tags">Python, NumPy</p>
-</li>
-<li>
-<h3><a href="https://github.com/memayankjoshi/finance-notebooks">Finance notebooks</a></h3>
-<p>Small experiments: the overnight-vs-intraday return effect, and pricing coffee futures and options.</p>
-<p class="tags">Python, finance</p>
-</li>
-</ul>
+<main>
+<section id="about" class="hero">
+<p class="eyebrow">Senior @ IIT Delhi · Incoming Analyst @ BlackRock</p>
+<h1>Mayank Joshi</h1>
+<p class="lede">Fourth-year engineering student at IIT Delhi. I like taking the fundamentals seriously and then pointing them at real problems, mostly in markets and machine learning.</p>
+<p class="sub">Off the desk it's music and sports, which is honestly where most of my teamwork and discipline comes from. Always up for swapping ideas, so say hi.</p>
+<div class="buttons">
+<a class="btn btn-dark" href="mailto:heymemayank@gmail.com">Get in touch</a>
+<a class="btn" href="https://github.com/memayankjoshi">GitHub</a>
+<a class="btn" href="https://linkedin.com/in/memayankjoshi">LinkedIn</a>
+</div>
 </section>
 
-<section aria-labelledby="oss">
-<h2 id="oss">Open source</h2>
-<p>Contributing to <a href="https://github.com/pymc-devs/pymc">PyMC</a>.</p>
+<section id="work" aria-labelledby="work-h">
+<h2 id="work-h" class="label">Selected work</h2>
+<ul class="projects">
+<li><h3><a href="https://github.com/memayankjoshi/IACP">IACP <span aria-hidden="true">↗</span></a></h3><p>A Go proxy between multi-agent frameworks and the LLM API that trims reasoning blocks and verbose JSON from chat history to cut tokens.</p><span class="tags">Go · LLMs</span></li>
+<li><h3><a href="https://github.com/memayankjoshi/autonomous-rocket-landing">Rocket landing <span aria-hidden="true">↗</span></a></h3><p>A PPO agent learning to land a rocket, and how reward shaping changes the landings.</p><span class="tags">Python · RL</span></li>
+<li><h3>Birdsong generation</h3><p>B.Tech project. A VAE for nightingale syllables and a Markov model for the order they are sung in.</p><span class="tags">PyTorch · audio</span></li>
+<li><h3><a href="https://github.com/memayankjoshi/opencode-orchestrator">OpenCode Orchestrator <span aria-hidden="true">↗</span></a></h3><p>A multi-agent setup for OpenCode: cheap models for easy tasks, strong ones for hard tasks.</p><span class="tags">AI agents</span></li>
+<li><h3><a href="https://github.com/memayankjoshi/ml-from-scratch">ML from scratch <span aria-hidden="true">↗</span></a></h3><p>Classic ML algorithms, a tiny autograd engine and a BPE tokenizer, written out by hand.</p><span class="tags">Python · NumPy</span></li>
+<li><h3><a href="https://github.com/memayankjoshi/finance-notebooks">Finance notebooks <span aria-hidden="true">↗</span></a></h3><p>The overnight-return effect, plus pricing coffee futures and options.</p><span class="tags">Python · finance</span></li>
+</ul>
+<p class="note">Also contributing to <a href="https://github.com/pymc-devs/pymc">PyMC</a>. Birdsong dataset on <a href="https://www.kaggle.com/datasets/justmayank/cnbd-100">Kaggle</a>.</p>
 </section>
 </main>
-<footer>
-<p>&copy; 2026 Mayank Joshi</p>
+
+<footer id="contact">
+<div>
+<p class="talk">Let's talk.</p>
+<a href="mailto:heymemayank@gmail.com" class="mail">heymemayank@gmail.com</a>
+</div>
+<div class="foot-links">
+<a href="https://github.com/memayankjoshi">GitHub</a>
+<a href="https://linkedin.com/in/memayankjoshi">LinkedIn</a>
+<span>© 2026</span>
+</div>
 </footer>
+
+</div>
 </body>
 </html>
