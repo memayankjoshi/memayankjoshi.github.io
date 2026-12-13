@@ -9,7 +9,7 @@
 
   const ctx = canvas.getContext('2d');
   const GAP = 28, RADIUS = 170, PUSH = 14;
-  const REST = [207, 202, 187], HOT = [178, 58, 21]; // matches CSS dot colour and --accent
+  const REST = [74, 74, 82], HOT = [232, 135, 95]; // matches CSS dot colour and --accent
   let w = 0, h = 0, dpr = 1, dots = [];
   let mx = -1e4, my = -1e4, tx = -1e4, ty = -1e4, frame = 0, visible = true;
 
