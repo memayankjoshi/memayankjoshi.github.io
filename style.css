@@ -37,13 +37,24 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
   display: flex;
   border-bottom: 1px solid var(--rule);
   overflow: hidden;
-  /* static dot grid: what the field looks like at rest, and all you see without JS or motion */
+}
+/* static dot grid: what the field looks like at rest, and all you see without JS or motion */
+.hero::before {
+  content: "";
+  position: absolute; inset: 0;
   background-image: radial-gradient(circle, #CFCABB 1px, transparent 1.2px);
   background-size: 28px 28px;
   background-position: center;
 }
-.hero.live { background-image: none; }
+.hero.live::before { display: none; }
 .field { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* keep the dots out from behind the text: they fade in towards the right */
+.hero::before, .field {
+  -webkit-mask-image: linear-gradient(to right, transparent 38%, #000 78%), linear-gradient(transparent 72px, #000 150px);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to right, transparent 38%, #000 78%), linear-gradient(transparent 72px, #000 150px);
+          mask-composite: intersect;
+}
 .hero-inner { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding-block: 28px 72px; }
 
 .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; font-size: 15px; }
@@ -122,6 +133,7 @@ h1 em { font-style: italic; color: var(--accent); }
   .item-head { grid-row: auto; margin-bottom: 18px; }
   .about .about-body { margin-left: 0; }
   .hero-copy { padding-top: 96px; }
+  .hero::before, .field { -webkit-mask-image: linear-gradient(to right, transparent 72%, #000), linear-gradient(transparent 72px, #000 150px); mask-image: linear-gradient(to right, transparent 72%, #000), linear-gradient(transparent 72px, #000 150px); }
 }
 
 /* Phone */
@@ -131,7 +143,9 @@ h1 em { font-style: italic; color: var(--accent); }
   .top-links { gap: 20px; }
   .kicker span { display: block; }
   .kicker .sep { display: none; }
-  .hero { min-height: min(92svh, 760px); }
+  .hero::before, .field { display: none; }
+  .hero { min-height: 0; }
+  .hero-copy { padding-top: 88px; }
   .hero-inner { padding-block: 22px 48px; }
   .section { padding-block: 80px 16px; }
   .label { margin-bottom: 32px; }
