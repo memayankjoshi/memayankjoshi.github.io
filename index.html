@@ -50,7 +50,7 @@
           <p class="meta">PyTorch · audio · B.Tech project</p>
         </div>
         <p class="desc">Generative modelling of Common Nightingale song. A residual VAE learns individual syllables from STFT spectrograms; a Gaussian mixture and Markov model decide the order they are sung in, and log-normal models set the silences between them.</p>
-        <p class="detail">Two-person project. 41,100 syllables segmented from 91 Xeno-Canto recordings; waveforms rebuilt with Griffin-Lim. Code is private for now; the curated dataset is <a href="https://www.kaggle.com/datasets/justmayank/cnbd-100">on Kaggle</a>.</p>
+        <p class="detail">Two-person project, journal manuscript in preparation. The first version used 41,100 syllables from 91 Xeno-Canto recordings. The current one evens out loudness between recordings and splits the data by recordist, so the same source never sits on both sides of a test. Code is private for now; the curated dataset is <a href="https://www.kaggle.com/datasets/justmayank/cnbd-100">on Kaggle</a>.</p>
       </li>
 
       <li class="item">
@@ -59,7 +59,7 @@
           <p class="meta">Python · reinforcement learning</p>
         </div>
         <p class="desc">A PPO agent learns vertical landing in LunarLander. The real question is reward shaping: what extra terms for tilt, descent speed, spin and fuel actually change the landings, and what only changes the score.</p>
-        <p class="detail">Stable-Baselines3 and Gymnasium. Scored on the unshaped environment over 50 episodes, shaping took clean landings from 44% to 86% and crashes from 18% to 2% on the same training budget.</p>
+        <p class="detail">Stable-Baselines3 and Gymnasium. Scored on the unshaped environment over 50 episodes, shaping took clean landings from 44% to 86% and hard crashes from 18% to 2% on the same training budget.</p>
       </li>
 
       <li class="item">
@@ -74,8 +74,8 @@
     <div class="also">
       <p class="label small">Also</p>
       <ul>
-        <li><a href="https://github.com/memayankjoshi/ml-from-scratch">ML from scratch</a>: classic algorithms, a tiny autograd engine and a BPE tokenizer, written by hand to see how they work.</li>
-        <li><a href="https://github.com/memayankjoshi/finance-notebooks">Finance notebooks</a>: the overnight-return effect, and pricing coffee futures and options.</li>
+        <li><a href="https://github.com/memayankjoshi/ml-from-scratch">ML from scratch</a>: classic algorithms including k-means++, a tiny autograd engine and a BPE tokenizer, written by hand to see how they work.</li>
+        <li><a href="https://github.com/memayankjoshi/finance-notebooks">Finance notebooks</a>: the overnight-return effect and how quickly trading costs shrink it, plus coffee futures and options priced by formula and by simulation.</li>
         <li>Coursework at IIT Delhi: a 116K-parameter U&#8209;Net for brain-tumour segmentation, 267x smaller than the baseline; sparse max-margin networks; ADMM for image denoising.</li>
         <li>Learning the internals of <a href="https://github.com/pymc-devs/pymc">PyMC</a>, the probabilistic programming library.</li>
         <li>WorldQuant International Quant Championship 2025: Gold level.</li>
